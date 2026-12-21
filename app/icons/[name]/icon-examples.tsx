@@ -18,7 +18,7 @@ function HoverIcon({
 }) {
   const ref = useRef<AnimatedIconHandle | null>(null);
   return (
-    <span
+    <div
       className="inline-grid shrink-0 place-items-center"
       onPointerEnter={() => ref.current?.startAnimation()}
       onPointerLeave={() => ref.current?.stopAnimation()}
@@ -28,7 +28,7 @@ function HoverIcon({
         aria-hidden
         ref={ref as never}
       />
-    </span>
+    </div>
   );
 }
 
@@ -164,7 +164,7 @@ function ExamplePreview({
       );
     case 'status':
       return (
-        <p
+        <div
           onPointerEnter={play}
           onPointerLeave={stop}
           className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-full bg-[#F5F5F4] px-3 text-sm font-bold"
@@ -174,18 +174,18 @@ function ExamplePreview({
             {example.label}
             {example.hint ? ` · ${example.hint}` : ''}
           </span>
-        </p>
+        </div>
       );
     case 'badge':
       return (
-        <span
+        <div
           onPointerEnter={play}
           onPointerLeave={stop}
           className="inline-flex min-h-8 items-center gap-1.5 rounded-full bg-[#EDF8DF] px-2.5 text-xs font-bold text-[#2C4A0F]"
         >
           <Icon size={14} aria-hidden ref={iconRef as never} />
           {example.label}
-        </span>
+        </div>
       );
     case 'card':
       return (

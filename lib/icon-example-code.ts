@@ -146,10 +146,10 @@ export function Example() {
 
 export function Example() {
   return (
-    <p className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#F5F5F4] px-3 text-sm font-bold">
+    <div className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#F5F5F4] px-3 text-sm font-bold">
       <${component} size={18} aria-hidden />
       ${example.label}${example.hint ? ` · ${example.hint}` : ''}
-    </p>
+    </div>
   );
 }`;
     case 'badge':
@@ -157,10 +157,10 @@ export function Example() {
 
 export function Example() {
   return (
-    <span className="inline-flex min-h-8 items-center gap-1.5 rounded-full bg-[#EDF8DF] px-2.5 text-xs font-bold text-[#2C4A0F]">
+    <div className="inline-flex min-h-8 items-center gap-1.5 rounded-full bg-[#EDF8DF] px-2.5 text-xs font-bold text-[#2C4A0F]">
       <${component} size={14} aria-hidden />
       ${example.label}
-    </span>
+    </div>
   );
 }`;
     case 'card':
