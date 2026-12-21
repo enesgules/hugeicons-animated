@@ -5,6 +5,7 @@ export const SITE_DESCRIPTION =
   'A curated collection of hand-animated Hugeicons for React. Install each icon as plain source with the shadcn CLI — no package, no lock-in.';
 export const GITHUB_REPO = 'enesgules/hugeicons-animated';
 export const GITHUB_URL = `https://github.com/${GITHUB_REPO}`;
+export const SITE_UPDATED = '2026-12-21';
 
 export const installCommand = (name: string) =>
   `npx shadcn add @hugeicons-animated/${name}`;
@@ -15,11 +16,4 @@ export const OG_IMAGE = {
   width: 1200,
   height: 630,
   alt: 'Hugeicons Animated — beautiful React icons, now they move',
-};
-// Next.js resolves og:image against metadataBase but not og:video, so this URL is absolute.
-export const OG_VIDEO = {
-  url: `${SITE_URL}/og-video.mp4`,
-  type: 'video/mp4',
-  width: 1200,
-  height: 630,
 };

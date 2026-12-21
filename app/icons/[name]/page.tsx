@@ -1,17 +1,22 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { JsonLd } from '@/app/_components/json-ld';
+import { SiteFooter } from '@/app/_components/site-footer';
 import { SiteHeader } from '@/app/_components/site-header';
 import { CopyCommand } from '@/app/icons/[name]/copy-command';
+import { IconExamples } from '@/app/icons/[name]/icon-examples';
 import { PUBLIC_ICONS } from '@/lib/icon-approval';
-import { installCommand, OG_IMAGE, OG_VIDEO, SITE_NAME } from '@/lib/site';
+import {
+  iconComponentName,
+  iconDescription,
+  iconTitle,
+  relatedIcons,
+} from '@/lib/icon-copy';
+import { breadcrumbJsonLd, pageMetadata } from '@/lib/seo';
+import { installCommand } from '@/lib/site';
 
 type Props = { params: Promise<{ name: string }> };
-
-const words = (name: string) =>
-  name.split('-').map((word) => word[0].toUpperCase() + word.slice(1));
-
-const RELATED_OFFSETS = [-4, -3, -2, -1, 1, 2, 3, 4];
 
 export const dynamicParams = false;
 
@@ -21,52 +26,42 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { name } = await params;
-  const title = `Animated ${words(name).join(' ')} Icon for React`;
-  const description = `A hand-animated ${words(name).join(' ')} icon for React, built with Motion. Install it as source code with ${installCommand(name)}.`;
-  return {
+  const title = `Animated ${iconTitle(name)} Icon for React`;
+  return pageMetadata({
     title,
-    description,
-    alternates: { canonical: `/icons/${name}` },
-    openGraph: {
-      type: 'website',
-      siteName: SITE_NAME,
-      url: `/icons/${name}`,
-      title,
-      description,
-      // a page-level openGraph replaces the root one, so name the media again
-      images: OG_IMAGE,
-      videos: OG_VIDEO,
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-      images: OG_IMAGE,
-    },
-  };
+    description: iconDescription(name),
+    path: `/icons/${name}`,
+  });
 }
 
 export default async function IconPage({ params }: Props) {
   const { name } = await params;
-  const index = PUBLIC_ICONS.findIndex((icon) => icon.name === name);
-  if (index === -1) notFound();
+  const icon = PUBLIC_ICONS.find((item) => item.name === name);
+  if (!icon) notFound();
 
-  const { Icon } = PUBLIC_ICONS[index];
-  const title = words(name).join(' ');
-  const component = `${words(name).join('')}Icon`;
-  // ponytail: alphabetical neighbours share name prefixes, so they read as related
-  const related = RELATED_OFFSETS.map(
-    (offset) =>
-      PUBLIC_ICONS[(index + offset + PUBLIC_ICONS.length) % PUBLIC_ICONS.length]
-  );
+  const title = iconTitle(name);
+  const component = iconComponentName(name);
+  const related = relatedIcons(name);
+  const description = iconDescription(name);
 
   return (
-    <div className="flex min-h-screen flex-col bg-white text-[#141812]">
+    <div className="flex min-h-screen min-w-0 flex-col overflow-x-clip bg-white text-[#141812]">
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@graph': [
+            breadcrumbJsonLd([
+              { name: 'Home', path: '/' },
+              { name: `${title} icon`, path: `/icons/${name}` },
+            ]),
+          ],
+        }}
+      />
       <SiteHeader />
 
       <main
         id="main"
-        className="mx-auto w-full max-w-6xl flex-1 px-5 py-10 sm:px-8 sm:py-14"
+        className="mx-auto w-full min-w-0 max-w-6xl flex-1 px-5 py-10 sm:px-8 sm:py-14"
       >
         <Link
           href="/"
@@ -77,7 +72,7 @@ export default async function IconPage({ params }: Props) {
 
         <div className="mt-6 grid gap-10 md:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] md:items-start">
           <div className="grid aspect-square place-items-center rounded-3xl bg-[#F5F5F4]">
-            <Icon size={96} />
+            <icon.Icon size={96} />
           </div>
 
           <div className="min-w-0">
@@ -88,8 +83,7 @@ export default async function IconPage({ params }: Props) {
               Animated {title} icon
             </h1>
             <p className="mt-4 max-w-xl text-pretty text-base font-medium leading-7 text-[#777C74]">
-              A hand-animated Hugeicons icon for React, built with Motion. Hover
-              the preview to play it. Install it as source code you own.
+              {description}
             </p>
 
             <h2 className="mt-10 mb-2 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#9DA19B]">
@@ -100,14 +94,27 @@ export default async function IconPage({ params }: Props) {
             <h2 className="mt-8 mb-2 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#9DA19B]">
               Usage
             </h2>
-            <pre className="overflow-x-auto rounded-2xl border border-[#E5E5E3] bg-[#F7F7F5] p-4 font-mono text-xs leading-5 text-[#2C4A0F]">
+            <pre className="max-w-full overflow-x-auto rounded-2xl border border-[#E5E5E3] bg-[#F7F7F5] p-4 font-mono text-xs leading-5 text-[#2C4A0F]">
               <code>{`import { ${component} } from '@/components/ui/${name}';
 
 // hover animates automatically
 <${component} size={28} />`}</code>
             </pre>
+            <p className="mt-4 text-sm font-medium text-[#777C74]">
+              More patterns live in the{' '}
+              <a href="/docs/usage" className="font-bold text-[#141812] underline decoration-[#79BD3E] decoration-2 underline-offset-4">
+                usage docs
+              </a>{' '}
+              and the{' '}
+              <Link href="/blog/control-icon-animations-with-a-ref" className="font-bold text-[#141812] underline decoration-[#79BD3E] decoration-2 underline-offset-4">
+                ref control guide
+              </Link>
+              .
+            </p>
           </div>
         </div>
+
+        <IconExamples name={name} />
 
         <section aria-labelledby="related-heading" className="mt-16">
           <h2
@@ -139,6 +146,7 @@ export default async function IconPage({ params }: Props) {
           </Link>
         </section>
       </main>
+      <SiteFooter />
     </div>
   );
 }
