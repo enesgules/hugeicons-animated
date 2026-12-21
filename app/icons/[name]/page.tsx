@@ -10,6 +10,7 @@ import { PUBLIC_ICONS } from '@/lib/icon-approval';
 import {
   iconComponentName,
   iconDescription,
+  iconMetaTitle,
   iconTitle,
   relatedIcons,
 } from '@/lib/icon-copy';
@@ -26,9 +27,8 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { name } = await params;
-  const title = `Animated ${iconTitle(name)} Icon for React`;
   return pageMetadata({
-    title,
+    title: iconMetaTitle(name),
     description: iconDescription(name),
     path: `/icons/${name}`,
   });

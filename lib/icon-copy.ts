@@ -1,12 +1,8 @@
 import { PUBLIC_ICONS } from '@/lib/icon-approval';
-import { examplesFor } from '@/lib/icon-examples';
-
-const SMALL_WORDS = new Set(['01', '02', '03', '08']);
 
 export function iconWords(name: string) {
   return name
     .split('-')
-    .filter((word) => !SMALL_WORDS.has(word) && !/^\d+$/.test(word))
     .map((word) => word[0].toUpperCase() + word.slice(1));
 }
 
@@ -215,16 +211,32 @@ export function iconUseCase(name: string) {
   return USE_CASES[name] ?? `common ${iconTitle(name).toLowerCase()} actions in a React interface`;
 }
 
+export function iconMetaTitle(name: string) {
+  return `Animated ${iconTitle(name)} Icon for React`;
+}
+
 export function iconDescription(name: string) {
   const title = iconTitle(name);
   const useCase = iconUseCase(name);
-  const examples = examplesFor(name)
-    .map((example) => example.title.toLowerCase())
-    .slice(0, 2)
-    .join(' and ');
-  return `The animated ${title} icon is a Hugeicons glyph for ${useCase}. Preview it in context${
-    examples ? `, including ${examples}` : ''
-  }, then install the React component as source with the shadcn CLI.`;
+  let text = `Animated ${title} icon for React. Use it for ${useCase}.`;
+  const extras = [
+    ' Hover to preview the motion.',
+    ' Install the source with the shadcn CLI.',
+    ' Free MIT React component.',
+    ' Copy the install command.',
+    ' Preview it live.',
+    ' MIT licensed.',
+  ];
+  for (const extra of extras) {
+    if (text.length >= 140) break;
+    if (text.length + extra.length <= 160) text += extra;
+  }
+  if (text.length > 160) {
+    const clipped = text.slice(0, 159);
+    const lastSpace = clipped.lastIndexOf(' ');
+    text = `${clipped.slice(0, lastSpace).replace(/[.,;:]$/, '')}.`;
+  }
+  return text;
 }
 
 function familyKey(name: string) {

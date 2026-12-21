@@ -21,6 +21,7 @@ export type IconExample = {
   label: string;
   hint?: string;
   meta?: string;
+  progress?: number;
 };
 
 const ex = (
@@ -28,8 +29,9 @@ const ex = (
   title: string,
   label: string,
   hint?: string,
-  meta?: string
-): IconExample => ({ kind, title, label, hint, meta });
+  meta?: string,
+  progress?: number
+): IconExample => ({ kind, title, label, hint, meta, progress });
 
 /** Realistic UI contexts for every public icon. Copy is unique even when the template is shared. */
 export const ICON_EXAMPLES: Record<string, IconExample[]> = {
@@ -246,7 +248,7 @@ export const ICON_EXAMPLES: Record<string, IconExample[]> = {
     ex('row', 'Scheduled publish', 'Release notes', 'Friday 10:00'),
   ],
   'cloud-download': [
-    ex('row', 'File download with progress', 'brand-kit.zip', 'Downloading · 64%'),
+    ex('row', 'File download with progress', 'brand-kit.zip', 'Downloading · 64%', undefined, 64),
     ex('button', 'Download from storage', 'Download from cloud'),
   ],
   'cloud-lightning': [
@@ -258,7 +260,7 @@ export const ICON_EXAMPLES: Record<string, IconExample[]> = {
     ex('status', 'Outdoor event', 'Move standup inside'),
   ],
   'cloud-upload': [
-    ex('row', 'Upload with progress', 'hero.mov', 'Uploading · 38%'),
+    ex('row', 'Upload with progress', 'hero.mov', 'Uploading · 38%', undefined, 38),
     ex('button', 'Send a file to storage', 'Upload to cloud'),
   ],
   cloud: [

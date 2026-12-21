@@ -542,8 +542,8 @@ function HomeContent({ query, onQueryChange, stars }: HomeContentProps) {
               <div
                 className="flex min-h-13 w-full items-center gap-2 rounded-2xl border border-[#E5E5E3] bg-[#F7F7F5] p-1.5 pl-4 shadow-[0_1px_2px_rgba(20,24,18,0.04)]"
               >
-                <code className="flex min-w-0 flex-1 items-baseline whitespace-nowrap font-mono text-[10px] leading-4 text-[#2C4A0F] sm:text-xs">
-                  <span className="min-w-0 truncate text-[#696D6E]">
+                <code className="flex min-w-0 flex-1 flex-wrap items-baseline font-mono text-[10px] leading-4 text-[#2C4A0F] sm:text-xs">
+                  <span className="text-[#696D6E]">
                     $ npx shadcn add @hugeicons-animated/
                   </span>
                   <RollingIconName

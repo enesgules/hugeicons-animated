@@ -310,7 +310,7 @@ export function RefreshButton() {
       },
       {
         type: 'p',
-        text: 'The [animation control docs](/docs/animation-control) list the same ref methods. Every icon page also shows live examples that use this pattern.',
+        text: 'The [animation control docs](/docs/animation-control) list the same ref methods. Icon page button examples start the animation from the parent control with a ref, the same pattern as the snippet above.',
       },
     ],
   },

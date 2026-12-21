@@ -42,6 +42,9 @@ function ExamplePreview({
   const [open, setOpen] = useState(false);
   const [on, setOn] = useState(true);
   const [qty, setQty] = useState(Number(example.hint) || 2);
+  const [passwordVisible, setPasswordVisible] = useState(
+    example.title.toLowerCase().includes('hide')
+  );
   const iconRef = useRef<AnimatedIconHandle | null>(null);
 
   const play = () => iconRef.current?.startAnimation();
@@ -95,21 +98,39 @@ function ExamplePreview({
           {example.label}
         </a>
       );
-    case 'input':
+    case 'input': {
+      const isPassword = example.title.toLowerCase().includes('password');
       return (
         <label className="block w-full max-w-sm text-sm font-bold text-[#141812]">
           {example.label}
           <span className="mt-2 flex min-h-11 items-center gap-2 rounded-xl border border-[#E5E5E3] bg-white px-3">
             <input
               readOnly
-              type={example.title.toLowerCase().includes('password') ? 'password' : 'text'}
+              type={isPassword && !passwordVisible ? 'password' : 'text'}
               value={example.hint ?? ''}
               className="min-w-0 flex-1 bg-transparent text-sm font-medium text-[#696D6E] outline-none"
             />
-            <HoverIcon Icon={Icon} size={18} />
+            {isPassword ? (
+              <button
+                type="button"
+                aria-label={passwordVisible ? 'Hide password' : 'Show password'}
+                onClick={() => {
+                  setPasswordVisible((value) => !value);
+                  play();
+                }}
+                onPointerEnter={play}
+                onPointerLeave={stop}
+                className="grid size-8 shrink-0 place-items-center rounded-lg text-[#141812] hover:bg-[#F7F7F5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4C7A22]"
+              >
+                <Icon size={18} aria-hidden ref={iconRef as never} />
+              </button>
+            ) : (
+              <HoverIcon Icon={Icon} size={18} />
+            )}
           </span>
         </label>
       );
+    }
     case 'row':
       return (
         <div
@@ -118,10 +139,25 @@ function ExamplePreview({
           className="flex min-h-14 w-full max-w-md items-center gap-3 rounded-2xl bg-[#F5F5F4] px-3 py-2"
         >
           <Icon size={20} aria-hidden ref={iconRef as never} />
-          <div className="min-w-0">
+          <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-bold">{example.label}</p>
             {example.hint ? (
               <p className="truncate text-xs font-medium text-[#696D6E]">{example.hint}</p>
+            ) : null}
+            {example.progress != null ? (
+              <div
+                className="mt-2 h-1.5 overflow-hidden rounded-full bg-white"
+                role="progressbar"
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={example.progress}
+                aria-label={example.hint ?? example.label}
+              >
+                <div
+                  className="h-full rounded-full bg-[#79BD3E]"
+                  style={{ width: `${example.progress}%` }}
+                />
+              </div>
             ) : null}
           </div>
         </div>
