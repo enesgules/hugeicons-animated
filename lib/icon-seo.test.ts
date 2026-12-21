@@ -22,6 +22,7 @@ describe('icon page SEO', () => {
       const description = iconDescription(name);
       expect(description.length, `${name}: ${description}`).toBeGreaterThanOrEqual(140);
       expect(description.length, `${name}: ${description}`).toBeLessThanOrEqual(160);
+      expect(Buffer.byteLength(description, 'utf8'), `${name}: ${description}`).toBeLessThanOrEqual(160);
     }
   });
 });

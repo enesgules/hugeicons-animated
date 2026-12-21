@@ -5,6 +5,22 @@ import { CopySnippet } from '@/app/_components/copy-snippet';
 import { PUBLIC_ICONS } from '@/lib/icon-approval';
 import { exampleCode } from '@/lib/icon-example-code';
 import { examplesFor, type IconExample } from '@/lib/icon-examples';
+import {
+  EXAMPLE_ACCORDION_CLASS,
+  EXAMPLE_BADGE_CLASS,
+  EXAMPLE_BANNER_CLASS,
+  EXAMPLE_BUTTON_CLASS,
+  EXAMPLE_CARD_CLASS,
+  EXAMPLE_FIELD_CLASS,
+  EXAMPLE_ICON_BUTTON_CLASS,
+  EXAMPLE_INPUT_CLASS,
+  EXAMPLE_LABEL_CLASS,
+  EXAMPLE_NAV_CLASS,
+  EXAMPLE_PASSWORD_TOGGLE_CLASS,
+  EXAMPLE_ROW_CLASS,
+  EXAMPLE_STATUS_CLASS,
+  EXAMPLE_STEPPER_CLASS,
+} from '@/lib/example-styles';
 import type { AnimatedIconHandle } from '@/lib/use-icon-animation';
 
 type IconComponent = (typeof PUBLIC_ICONS)[number]['Icon'];
@@ -45,13 +61,11 @@ function ExamplePreview({
   const [passwordVisible, setPasswordVisible] = useState(
     example.title.toLowerCase().includes('hide')
   );
+  const [fieldValue, setFieldValue] = useState(example.hint ?? '');
   const iconRef = useRef<AnimatedIconHandle | null>(null);
 
   const play = () => iconRef.current?.startAnimation();
   const stop = () => iconRef.current?.stopAnimation();
-
-  const control =
-    'inline-flex min-h-11 max-w-full items-center gap-2 rounded-xl border border-[#E5E5E3] bg-white px-3 text-sm font-bold text-[#141812] shadow-[0_1px_2px_rgba(20,24,18,0.04)] transition-[background-color,box-shadow] hover:bg-[#F7F7F5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4C7A22]';
 
   switch (example.kind) {
     case 'button':
@@ -64,7 +78,7 @@ function ExamplePreview({
           onPointerLeave={stop}
           onFocus={play}
           onBlur={stop}
-          className={`${control} bg-[#AFE67F] text-[#1D3208] shadow-[0_0_0_1px_#79BD3E] hover:bg-[#BDF096]`}
+          className={EXAMPLE_BUTTON_CLASS}
         >
           <Icon size={18} aria-hidden ref={iconRef as never} />
           <span className="truncate">{example.label}</span>
@@ -79,7 +93,7 @@ function ExamplePreview({
           onPointerLeave={stop}
           onFocus={play}
           onBlur={stop}
-          className="grid size-11 place-items-center rounded-xl border border-[#E5E5E3] bg-white text-[#141812] hover:bg-[#F7F7F5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4C7A22]"
+          className={EXAMPLE_ICON_BUTTON_CLASS}
         >
           <Icon size={20} aria-hidden ref={iconRef as never} />
         </button>
@@ -92,7 +106,7 @@ function ExamplePreview({
           onPointerLeave={stop}
           onFocus={play}
           onBlur={stop}
-          className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#F5F5F4] px-3 text-sm font-bold text-[#141812] hover:bg-[#EDF8DF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4C7A22]"
+          className={EXAMPLE_NAV_CLASS}
         >
           <Icon size={18} aria-hidden ref={iconRef as never} />
           {example.label}
@@ -101,14 +115,14 @@ function ExamplePreview({
     case 'input': {
       const isPassword = example.title.toLowerCase().includes('password');
       return (
-        <label className="block w-full max-w-sm text-sm font-bold text-[#141812]">
+        <label className={EXAMPLE_LABEL_CLASS}>
           {example.label}
-          <span className="mt-2 flex min-h-11 items-center gap-2 rounded-xl border border-[#E5E5E3] bg-white px-3">
+          <span className={EXAMPLE_FIELD_CLASS}>
             <input
-              readOnly
               type={isPassword && !passwordVisible ? 'password' : 'text'}
-              value={example.hint ?? ''}
-              className="min-w-0 flex-1 bg-transparent text-sm font-medium text-[#696D6E] outline-none"
+              value={fieldValue}
+              onChange={(event) => setFieldValue(event.target.value)}
+              className={EXAMPLE_INPUT_CLASS}
             />
             {isPassword ? (
               <button
@@ -120,7 +134,7 @@ function ExamplePreview({
                 }}
                 onPointerEnter={play}
                 onPointerLeave={stop}
-                className="grid size-8 shrink-0 place-items-center rounded-lg text-[#141812] hover:bg-[#F7F7F5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4C7A22]"
+                className={EXAMPLE_PASSWORD_TOGGLE_CLASS}
               >
                 <Icon size={18} aria-hidden ref={iconRef as never} />
               </button>
@@ -136,7 +150,7 @@ function ExamplePreview({
         <div
           onPointerEnter={play}
           onPointerLeave={stop}
-          className="flex min-h-14 w-full max-w-md items-center gap-3 rounded-2xl bg-[#F5F5F4] px-3 py-2"
+          className={EXAMPLE_ROW_CLASS}
         >
           <Icon size={20} aria-hidden ref={iconRef as never} />
           <div className="min-w-0 flex-1">
@@ -167,7 +181,7 @@ function ExamplePreview({
         <div
           onPointerEnter={play}
           onPointerLeave={stop}
-          className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-full bg-[#F5F5F4] px-3 text-sm font-bold"
+          className={EXAMPLE_STATUS_CLASS}
         >
           <Icon size={18} aria-hidden ref={iconRef as never} />
           <span className="truncate">
@@ -181,7 +195,7 @@ function ExamplePreview({
         <div
           onPointerEnter={play}
           onPointerLeave={stop}
-          className="inline-flex min-h-8 items-center gap-1.5 rounded-full bg-[#EDF8DF] px-2.5 text-xs font-bold text-[#2C4A0F]"
+          className={EXAMPLE_BADGE_CLASS}
         >
           <Icon size={14} aria-hidden ref={iconRef as never} />
           {example.label}
@@ -192,7 +206,7 @@ function ExamplePreview({
         <article
           onPointerEnter={play}
           onPointerLeave={stop}
-          className="w-full max-w-sm rounded-2xl border border-[#E5E5E3] bg-white p-4"
+          className={EXAMPLE_CARD_CLASS}
         >
           <Icon size={22} aria-hidden ref={iconRef as never} />
           <h3 className="mt-3 text-base font-bold">{example.label}</h3>
@@ -203,7 +217,7 @@ function ExamplePreview({
       );
     case 'accordion':
       return (
-        <div className="w-full max-w-md rounded-2xl border border-[#E5E5E3] bg-white">
+        <div className={EXAMPLE_ACCORDION_CLASS}>
           <button
             type="button"
             aria-expanded={open}
@@ -236,7 +250,7 @@ function ExamplePreview({
           }}
           onPointerEnter={play}
           onPointerLeave={stop}
-          className={`${control} ${on ? 'bg-[#EDF8DF]' : ''}`}
+          className={`${EXAMPLE_BUTTON_CLASS} ${on ? 'bg-[#EDF8DF]' : ''}`}
         >
           <Icon size={18} aria-hidden ref={iconRef as never} />
           {example.label}
@@ -247,7 +261,7 @@ function ExamplePreview({
         <div
           onPointerEnter={play}
           onPointerLeave={stop}
-          className="flex w-full max-w-md items-start gap-3 rounded-2xl bg-[#F7F7F5] px-3 py-3"
+          className={EXAMPLE_BANNER_CLASS}
         >
           <Icon size={18} aria-hidden ref={iconRef as never} />
           <div className="min-w-0">
@@ -264,7 +278,7 @@ function ExamplePreview({
           type="button"
           onPointerEnter={play}
           onPointerLeave={stop}
-          className={control}
+          className={EXAMPLE_BUTTON_CLASS}
         >
           <Icon size={18} aria-hidden ref={iconRef as never} />
           <span className="truncate">
@@ -275,7 +289,7 @@ function ExamplePreview({
       );
     case 'stepper':
       return (
-        <div className="inline-flex min-h-11 items-center gap-3 rounded-xl border border-[#E5E5E3] bg-white px-3">
+        <div className={EXAMPLE_STEPPER_CLASS}>
           <span className="text-sm font-bold">{example.label}</span>
           <button
             type="button"

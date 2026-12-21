@@ -26,7 +26,7 @@ const USE_CASES: Record<string, string> = {
   'alert-circle': 'inline errors and caution states',
   'archive-02': 'moving finished threads or files out of the inbox',
   'arrow-down-01': 'expanding content or jumping to the next section',
-  'arrow-down-02': 'download-style downward actions and “see more” links',
+  'arrow-down-02': 'download-style downward actions and "see more" links',
   'arrow-down-double': 'skipping to the bottom of a list or feed',
   'arrow-down-left-01': 'replying, returning, or moving content inward',
   'arrow-down-right-01': 'opening a nested item or exporting downward',

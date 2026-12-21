@@ -1,8 +1,21 @@
 import { iconComponentName } from '@/lib/icon-copy';
+import {
+  EXAMPLE_ACCORDION_CLASS,
+  EXAMPLE_BADGE_CLASS,
+  EXAMPLE_BANNER_CLASS,
+  EXAMPLE_BUTTON_CLASS,
+  EXAMPLE_CARD_CLASS,
+  EXAMPLE_FIELD_CLASS,
+  EXAMPLE_ICON_BUTTON_CLASS,
+  EXAMPLE_INPUT_CLASS,
+  EXAMPLE_LABEL_CLASS,
+  EXAMPLE_NAV_CLASS,
+  EXAMPLE_PASSWORD_TOGGLE_CLASS,
+  EXAMPLE_ROW_CLASS,
+  EXAMPLE_STATUS_CLASS,
+  EXAMPLE_STEPPER_CLASS,
+} from '@/lib/example-styles';
 import type { IconExample } from '@/lib/icon-examples';
-
-const buttonClass =
-  'inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#AFE67F] px-3 text-sm font-bold text-[#1D3208]';
 
 export function exampleCode(name: string, example: IconExample) {
   const component = iconComponentName(name);
@@ -25,7 +38,7 @@ export function Example() {
   return (
     <button
       type="button"
-      className="${buttonClass}"
+      className="${EXAMPLE_BUTTON_CLASS}"
       onPointerEnter={() => iconRef.current?.startAnimation()}
       onPointerLeave={() => iconRef.current?.stopAnimation()}
       onFocus={() => iconRef.current?.startAnimation()}
@@ -49,7 +62,7 @@ export function Example() {
     <button
       type="button"
       aria-label="${example.label}"
-      className="grid size-11 place-items-center rounded-xl border border-[#E5E5E3] bg-white"
+      className="${EXAMPLE_ICON_BUTTON_CLASS}"
       onPointerEnter={() => iconRef.current?.startAnimation()}
       onPointerLeave={() => iconRef.current?.stopAnimation()}
     >
@@ -62,10 +75,7 @@ export function Example() {
 
 export function Example() {
   return (
-    <a
-      href="#${name}"
-      className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#F5F5F4] px-3 text-sm font-bold"
-    >
+    <a href="#${name}" className="${EXAMPLE_NAV_CLASS}">
       <${component} size={18} aria-hidden />
       ${example.label}
     </a>
@@ -73,6 +83,7 @@ export function Example() {
 }`;
     case 'input': {
       const isPassword = example.title.toLowerCase().includes('password');
+      const startsVisible = example.title.toLowerCase().includes('hide');
       if (isPassword) {
         return `'use client';
 
@@ -80,21 +91,24 @@ import { useState } from 'react';
 ${importLine.replace(`, type ${handle}`, '')}
 
 export function Example() {
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(${startsVisible});
+  const [value, setValue] = useState('${example.hint ?? ''}');
 
   return (
-    <label className="block text-sm font-bold">
+    <label className="${EXAMPLE_LABEL_CLASS}">
       ${example.label}
-      <span className="mt-2 flex min-h-11 items-center gap-2 rounded-xl border border-[#E5E5E3] bg-white px-3">
+      <span className="${EXAMPLE_FIELD_CLASS}">
         <input
           type={visible ? 'text' : 'password'}
-          defaultValue="${example.hint ?? ''}"
-          className="min-w-0 flex-1 bg-transparent text-sm outline-none"
+          value={value}
+          onChange={(event) => setValue(event.target.value)}
+          className="${EXAMPLE_INPUT_CLASS}"
         />
         <button
           type="button"
           aria-label={visible ? 'Hide password' : 'Show password'}
-          onClick={() => setVisible((value) => !value)}
+          className="${EXAMPLE_PASSWORD_TOGGLE_CLASS}"
+          onClick={() => setVisible((current) => !current)}
         >
           <${component} size={18} aria-hidden />
         </button>
@@ -107,12 +121,12 @@ export function Example() {
 
 export function Example() {
   return (
-    <label className="block text-sm font-bold">
+    <label className="${EXAMPLE_LABEL_CLASS}">
       ${example.label}
-      <span className="mt-2 flex min-h-11 items-center gap-2 rounded-xl border border-[#E5E5E3] bg-white px-3">
+      <span className="${EXAMPLE_FIELD_CLASS}">
         <input
           placeholder="${example.hint ?? example.label}"
-          className="min-w-0 flex-1 bg-transparent text-sm outline-none"
+          className="${EXAMPLE_INPUT_CLASS}"
         />
         <${component} size={18} aria-hidden />
       </span>
@@ -125,11 +139,11 @@ export function Example() {
 
 export function Example() {
   return (
-    <div className="flex min-h-14 w-full max-w-md items-center gap-3 rounded-2xl bg-[#F5F5F4] px-3 py-2">
+    <div className="${EXAMPLE_ROW_CLASS}">
       <${component} size={20} aria-hidden />
       <div className="min-w-0 flex-1">
         <p className="truncate text-sm font-bold">${example.label}</p>
-        ${example.hint ? `<p className="truncate text-xs text-[#696D6E]">${example.hint}</p>` : ''}
+        ${example.hint ? `<p className="truncate text-xs font-medium text-[#696D6E]">${example.hint}</p>` : ''}
         ${
           example.progress != null
             ? `<div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white">
@@ -146,7 +160,7 @@ export function Example() {
 
 export function Example() {
   return (
-    <div className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#F5F5F4] px-3 text-sm font-bold">
+    <div className="${EXAMPLE_STATUS_CLASS}">
       <${component} size={18} aria-hidden />
       ${example.label}${example.hint ? ` · ${example.hint}` : ''}
     </div>
@@ -157,7 +171,7 @@ export function Example() {
 
 export function Example() {
   return (
-    <div className="inline-flex min-h-8 items-center gap-1.5 rounded-full bg-[#EDF8DF] px-2.5 text-xs font-bold text-[#2C4A0F]">
+    <div className="${EXAMPLE_BADGE_CLASS}">
       <${component} size={14} aria-hidden />
       ${example.label}
     </div>
@@ -168,10 +182,10 @@ export function Example() {
 
 export function Example() {
   return (
-    <article className="w-full max-w-sm rounded-2xl border border-[#E5E5E3] bg-white p-4">
+    <article className="${EXAMPLE_CARD_CLASS}">
       <${component} size={22} aria-hidden />
       <h3 className="mt-3 text-base font-bold">${example.label}</h3>
-      ${example.hint ? `<p className="mt-1 text-sm text-[#696D6E]">${example.hint}</p>` : ''}
+      ${example.hint ? `<p className="mt-1 text-sm font-medium text-[#696D6E]">${example.hint}</p>` : ''}
     </article>
   );
 }`;
@@ -180,12 +194,12 @@ export function Example() {
 
 export function Example() {
   return (
-    <details className="w-full max-w-md rounded-2xl border border-[#E5E5E3] bg-white">
+    <details className="${EXAMPLE_ACCORDION_CLASS}">
       <summary className="flex min-h-12 items-center justify-between gap-3 px-4 text-sm font-bold">
         ${example.label}
         <${component} size={18} aria-hidden />
       </summary>
-      ${example.hint ? `<p className="border-t border-[#E5E5E3] px-4 py-3 text-sm text-[#696D6E]">${example.hint}</p>` : ''}
+      ${example.hint ? `<p className="border-t border-[#E5E5E3] px-4 py-3 text-sm font-medium text-[#696D6E]">${example.hint}</p>` : ''}
     </details>
   );
 }`;
@@ -194,7 +208,7 @@ export function Example() {
 
 export function Example() {
   return (
-    <label className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#E5E5E3] bg-white px-3 text-sm font-bold">
+    <label className="${EXAMPLE_BUTTON_CLASS}">
       <${component} size={18} aria-hidden />
       ${example.label}
       <input type="checkbox" defaultChecked />
@@ -206,11 +220,11 @@ export function Example() {
 
 export function Example() {
   return (
-    <div role="status" className="flex w-full max-w-md items-start gap-3 rounded-2xl bg-[#F7F7F5] px-3 py-3">
+    <div role="status" className="${EXAMPLE_BANNER_CLASS}">
       <${component} size={18} aria-hidden />
       <div>
         <p className="text-sm font-bold">${example.label}</p>
-        ${example.hint ? `<p className="mt-1 text-xs text-[#696D6E]">${example.hint}</p>` : ''}
+        ${example.hint ? `<p className="mt-1 text-xs font-medium text-[#696D6E]">${example.hint}</p>` : ''}
       </div>
     </div>
   );
@@ -220,10 +234,7 @@ export function Example() {
 
 export function Example() {
   return (
-    <button
-      type="button"
-      className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#E5E5E3] bg-white px-3 text-sm font-bold"
-    >
+    <button type="button" className="${EXAMPLE_BUTTON_CLASS}">
       <${component} size={18} aria-hidden />
       ${example.label}${example.hint ? ` · ${example.hint}` : ''}
     </button>
@@ -234,7 +245,7 @@ export function Example() {
 
 export function Example() {
   return (
-    <div className="inline-flex min-h-11 items-center gap-3 rounded-xl border border-[#E5E5E3] bg-white px-3">
+    <div className="${EXAMPLE_STEPPER_CLASS}">
       <span className="text-sm font-bold">${example.label}</span>
       <button type="button" aria-label="Decrease" className="grid size-8 place-items-center rounded-lg bg-[#F5F5F4]">
         <${component} size={16} aria-hidden />
