@@ -18,10 +18,20 @@ export function CopyCommand({ command }: { command: string }) {
   };
 
   return (
-    <div className="flex min-h-13 w-full items-center gap-2 rounded-2xl border border-[#E5E5E3] bg-[#F7F7F5] p-1.5 pl-4 shadow-[0_1px_2px_rgba(20,24,18,0.04)]">
-      <code className="min-w-0 flex-1 truncate font-mono text-[10px] leading-4 text-[#2C4A0F] sm:text-xs">
+    <div className="flex min-h-13 w-full items-start gap-2 rounded-2xl border border-[#E5E5E3] bg-[#F7F7F5] p-1.5 pl-4 shadow-[0_1px_2px_rgba(20,24,18,0.04)] sm:items-center">
+      <code className="min-w-0 flex-1 overflow-x-auto py-2 font-mono text-[10px] leading-4 text-[#2C4A0F] [overflow-wrap:normal] [word-break:normal] sm:text-xs">
         <span className="text-[#696D6E]">$ </span>
-        {command}
+        {command.split('/').map((part, index, parts) => (
+          <span key={`${part}-${index}`}>
+            {index < parts.length - 1 ? (
+              <>
+                {part}/<wbr />
+              </>
+            ) : (
+              <span className="whitespace-nowrap">{part}</span>
+            )}
+          </span>
+        ))}
       </code>
       <button
         type="button"

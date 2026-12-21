@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "test": "vitest run",
     "registry:build": "node scripts/check-rest-parity.mjs && node scripts/build-registry.mjs && node scripts/gen-manifest.mjs && shadcn build",
     "icons:check-rest": "node scripts/check-rest-parity.mjs"
   },
@@ -30,6 +31,7 @@
     "eslint-config-next": "16.2.10",
     "shadcn": "^4.13.0",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^5.1.2"
   }
 }

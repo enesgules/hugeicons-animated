@@ -380,15 +380,21 @@ function HomeContent({ query, onQueryChange, stars }: HomeContentProps) {
                   }}
                 />
               </span>
-              <span className="whitespace-nowrap text-[17px] font-bold leading-none tracking-[-0.025em]">
-                hugeicons <span className="text-[#9DA19B]">animated</span>
+              <span className="whitespace-nowrap text-[15px] font-bold leading-none tracking-[-0.025em] min-[420px]:text-[17px]">
+                hugeicons <span className="hidden text-[#9DA19B] min-[420px]:inline">animated</span>
               </span>
             </a>
 
-            <div className="flex shrink-0 items-center gap-2">
+            <div className="flex shrink-0 items-center gap-0.5 sm:gap-2">
+              <Link
+                href="/blog"
+                className="flex min-h-10 items-center rounded-lg px-1.5 text-sm font-bold text-[#696D6E] transition-[background-color,color,scale] duration-150 hover:bg-[#F7F7F5] hover:text-[#141812] active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4C7A22] sm:px-3"
+              >
+                Blog
+              </Link>
               <a
                 href="/docs"
-                className="flex min-h-10 items-center rounded-lg px-2 text-sm font-bold text-[#696D6E] transition-[background-color,color,scale] duration-150 hover:bg-[#F7F7F5] hover:text-[#141812] active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4C7A22] sm:px-3"
+                className="flex min-h-10 items-center rounded-lg px-1.5 text-sm font-bold text-[#696D6E] transition-[background-color,color,scale] duration-150 hover:bg-[#F7F7F5] hover:text-[#141812] active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4C7A22] sm:px-3"
               >
                 Docs
               </a>
@@ -536,9 +542,10 @@ function HomeContent({ query, onQueryChange, stars }: HomeContentProps) {
               <div
                 className="flex min-h-13 w-full items-center gap-2 rounded-2xl border border-[#E5E5E3] bg-[#F7F7F5] p-1.5 pl-4 shadow-[0_1px_2px_rgba(20,24,18,0.04)]"
               >
-                <code className="flex min-w-0 flex-1 items-baseline whitespace-nowrap font-mono text-[10px] leading-4 text-[#2C4A0F] sm:text-xs">
-                  <span className="min-w-0 truncate text-[#696D6E]">
+                <code className="flex min-w-0 flex-1 flex-wrap items-baseline font-mono text-[10px] leading-4 text-[#2C4A0F] [overflow-wrap:anywhere] sm:text-xs">
+                  <span className="text-[#696D6E]">
                     $ npx shadcn add @hugeicons-animated/
+                    <wbr />
                   </span>
                   <RollingIconName
                     name={heroIconName}
@@ -841,6 +848,16 @@ function HomeContent({ query, onQueryChange, stars }: HomeContentProps) {
               </button>
               <nav aria-label="Footer">
                 <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
+                  <li>
+                    <Link href="/blog" className={textLink}>
+                      Blog
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/animated-icons-react" className={textLink}>
+                      Animated icons
+                    </Link>
+                  </li>
                   <li>
                     <a href={GITHUB_URL} className={textLink}>
                       GitHub

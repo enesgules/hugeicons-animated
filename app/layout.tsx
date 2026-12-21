@@ -4,7 +4,6 @@ import { NuqsAdapter } from "nuqs/adapters/next/app";
 import {
   GITHUB_URL,
   OG_IMAGE,
-  OG_VIDEO,
   SITE_DESCRIPTION,
   SITE_NAME,
   SITE_TITLE,
@@ -51,7 +50,6 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
     locale: "en_US",
     images: OG_IMAGE,
-    videos: OG_VIDEO,
   },
   twitter: {
     card: "summary_large_image",

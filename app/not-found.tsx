@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { NotFoundGhost } from '@/app/_components/not-found-ghost';
+import { SiteFooter } from '@/app/_components/site-footer';
 import { SiteHeader } from '@/app/_components/site-header';
 import { Home01Icon } from '@/icons/home-01';
 
@@ -55,15 +56,7 @@ export default function NotFound() {
         </section>
       </main>
 
-      <footer className="relative z-10">
-        <div
-          aria-hidden
-          className="mx-auto h-px max-w-6xl bg-gradient-to-r from-transparent via-[#E5E5E3] to-transparent"
-        />
-        <p className="mx-auto max-w-6xl px-5 py-8 text-sm font-medium text-[#9DA19B] sm:px-8">
-          Hand-animated icons for React.
-        </p>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }
